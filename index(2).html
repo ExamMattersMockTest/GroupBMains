@@ -1,0 +1,2575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Exam Matters — GSSSB CCE Group-B Mains CBT Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Gujarati:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-2: #F1F5F9;
+      --ink: #0F172A;
+      --muted: #475569;
+      --border: #E2E8F0;
+      --brand-red: #DC2626;
+      --brand-red-dark: #B91C1C;
+      --brand-black: #111827;
+      --green: #16A34A;
+      --green-bg: #DCFCE7;
+      --green-border: #86EFAC;
+      --red-bg: #FEE2E2;
+      --red-border: #FCA5A5;
+      --amber: #D97706;
+      --amber-bg: #FEF3C7;
+      --blue: #2563EB;
+      --blue-bg: #DBEAFE;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', 'Noto Sans Gujarati', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    body.exam-locked {
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    .hidden { display: none !important; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 18px 16px 48px; }
+
+    /* Top Navbar */
+    .navbar {
+      background: var(--brand-black);
+      color: #FFFFFF;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
+    }
+    .nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #FFFFFF;
+    }
+    .brand-title { font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em; line-height: 1.1; }
+    .brand-sub { font-size: 0.72rem; color: #CBD5E1; font-weight: 500; letter-spacing: 0.02em; }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      padding: 9px 15px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.16s ease;
+      font-family: inherit;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--brand-red); color: #FFFFFF; }
+    .btn-primary:hover:not(:disabled) { background: var(--brand-red-dark); }
+    .btn-dark { background: var(--brand-black); color: #FFFFFF; }
+    .btn-dark:hover:not(:disabled) { background: #1F2937; }
+    .btn-outline { background: #FFFFFF; color: var(--ink); border-color: var(--border); }
+    .btn-outline:hover:not(:disabled) { background: var(--surface-2); }
+    .btn-green { background: #16A34A; color: #FFFFFF; }
+    .btn-green:hover:not(:disabled) { background: #15803D; }
+    .btn-whatsapp { background: #25D366; color: #062814; font-weight: 700; }
+    .btn-whatsapp:hover:not(:disabled) { background: #1EBE5D; }
+    .btn-telegram { background: #0088CC; color: #FFFFFF; }
+    .btn-telegram:hover:not(:disabled) { background: #0077B5; }
+    .btn-amber { background: #F59E0B; color: #111827; }
+    .btn-sm { padding: 6px 11px; font-size: 0.8rem; border-radius: 7px; }
+    .btn-lg { padding: 12px 18px; font-size: 0.96rem; width: 100%; }
+
+    /* Setup Warning Banner */
+    .setup-banner {
+      background: #FEF3C7;
+      border: 1px solid #F59E0B;
+      color: #78350F;
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      font-size: 0.86rem;
+    }
+    .setup-banner strong { color: #92400E; }
+
+    /* Cards & Layout */
+    .dash-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .dash-grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-title { font-size: 1.05rem; font-weight: 700; color: var(--ink); }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .badge-red { background: var(--red-bg); color: #991B1B; }
+    .badge-green { background: var(--green-bg); color: #166534; }
+    .badge-amber { background: var(--amber-bg); color: #92400E; }
+    .badge-blue { background: var(--blue-bg); color: #1E40AF; }
+    .badge-dark { background: #E2E8F0; color: #1E293B; }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 600px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+    .form-group { margin-bottom: 12px; }
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      color: var(--ink);
+      background: #FFFFFF;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .input:focus { border-color: var(--brand-red); box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12); }
+
+    .code-row { display: flex; gap: 8px; }
+    .code-row .input { text-transform: uppercase; font-weight: 700; letter-spacing: 0.06em; }
+
+    .quota-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .quota-bar-wrap { width: 100%; height: 7px; background: #CBD5E1; border-radius: 99px; overflow: hidden; margin-top: 6px; }
+    .quota-bar-fill { height: 100%; background: var(--green); transition: width 0.3s ease; }
+
+    /* Mode Boxes */
+    .mode-box {
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background: #FFFFFF;
+    }
+    .mode-box.featured { border-color: #FCA5A5; background: linear-gradient(180deg, #FFFBFB 0%, #FFFFFF 100%); }
+    .mode-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0 12px;
+    }
+    .syllabus-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px 12px;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 0.78rem;
+      color: #334155;
+    }
+    @media (max-width: 600px) {
+      .syllabus-grid { grid-template-columns: 1fr; }
+    }
+    .syllabus-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px dashed #E2E8F0;
+      padding-bottom: 3px;
+    }
+    .syllabus-item:nth-last-child(-n+2) { border-bottom: none; }
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 8px 0 14px;
+    }
+    .pill-btn {
+      padding: 6px 11px;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 8px;
+      background: #FFFFFF;
+      color: var(--ink);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+    .pill-btn.active {
+      border-color: var(--brand-red);
+      background: #FEF2F2;
+      color: var(--brand-red-dark);
+    }
+    .pill-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      text-decoration: line-through;
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      white-space: nowrap;
+    }
+    th { background: #F1F5F9; font-weight: 700; color: #334155; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.03em; }
+    td.num, th.num { text-align: center; }
+    tr.total-row td { background: #F8FAFC; font-weight: 800; border-top: 2px solid #94A3B8; color: var(--ink); }
+
+    /* Live Exam Screen */
+    .exam-shell {
+      position: relative;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+    .watermark-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 30;
+      overflow: hidden;
+      display: flex;
+      flex-wrap: wrap;
+      align-content: space-around;
+      justify-content: space-around;
+      opacity: 0.085;
+    }
+    .wm-item {
+      transform: rotate(-28deg);
+      font-size: 1rem;
+      font-weight: 800;
+      color: #991B1B;
+      padding: 48px 36px;
+      white-space: nowrap;
+      letter-spacing: 0.05em;
+    }
+    .exam-topbar {
+      background: var(--brand-black);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 45;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .timer-pill {
+      background: #1E293B;
+      border: 1px solid #334155;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+    }
+    .timer-pill.danger { background: #991B1B; border-color: #EF4444; animation: pulse 1s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.72; } }
+
+    .subject-tabs {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+      padding: 8px 16px;
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      position: sticky;
+      top: 56px;
+      z-index: 35;
+      scrollbar-width: thin;
+    }
+    .sub-tab {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #F8FAFC;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+    .sub-tab.active { background: var(--brand-black); color: #FFFFFF; border-color: var(--brand-black); }
+
+    .exam-body {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 18px;
+      position: relative;
+      z-index: 20;
+    }
+    @media (max-width: 920px) {
+      .exam-body { grid-template-columns: 1fr; }
+    }
+
+    .question-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .q-text {
+      font-size: 1.04rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 16px;
+      white-space: pre-line;
+      line-height: 1.65;
+    }
+    .q-text u, .review-card u, .pdf-q-card u {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+      font-weight: 700;
+    }
+    .q-text b, .review-card b, .pdf-q-card b {
+      font-weight: 800;
+      background: #FEF08A;
+      color: #0F172A;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    .q-img {
+      max-width: 100%;
+      max-height: 300px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      margin: 10px 0 14px;
+      display: block;
+    }
+    .options-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 10px;
+      background: #FFFFFF;
+      font-size: 0.96rem;
+      font-family: inherit;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      transition: all 0.14s ease;
+      line-height: 1.5;
+    }
+    .opt-btn:hover { border-color: #94A3B8; background: #F8FAFC; }
+    .opt-btn.selected { border-color: var(--blue); background: #EFF6FF; font-weight: 600; }
+    .opt-key {
+      min-width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #E2E8F0;
+      color: #1E293B;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .opt-btn.selected .opt-key { background: var(--blue); color: #FFFFFF; }
+
+    .q-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Palette Sidebar */
+    .palette-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      height: fit-content;
+      position: sticky;
+      top: 112px;
+    }
+    .palette-legend {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      font-size: 0.76rem;
+      margin-bottom: 14px;
+    }
+    .leg-item { display: flex; align-items: center; gap: 6px; font-weight: 600; color: var(--muted); }
+    .leg-dot { width: 14px; height: 14px; border-radius: 4px; flex-shrink: 0; }
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      max-height: 380px;
+      overflow-y: auto;
+      padding: 2px;
+    }
+    .pal-btn {
+      height: 34px;
+      border-radius: 7px;
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+      font-family: inherit;
+      color: #334155;
+    }
+    .pal-btn.current { outline: 2.5px solid var(--brand-black); outline-offset: 1px; }
+    .pal-btn.answered { background: #16A34A; color: #FFFFFF; border-color: #15803D; }
+    .pal-btn.not-answered { background: #EF4444; color: #FFFFFF; border-color: #DC2626; }
+    .pal-btn.marked { background: #F59E0B; color: #111827; border-color: #D97706; }
+
+    /* Result KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .kpi-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label { font-size: 0.75rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-val { font-size: 1.45rem; font-weight: 800; color: var(--ink); margin-top: 4px; }
+    .kpi-val.green { color: var(--green); }
+    .kpi-val.red { color: var(--brand-red); }
+    .kpi-val.blue { color: var(--blue); }
+
+    /* Review Cards */
+    .review-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .review-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid #F1F5F9;
+      font-size: 0.82rem;
+    }
+    .rev-opt {
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid #E2E8F0;
+      margin-bottom: 7px;
+      font-size: 0.93rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #FFFFFF;
+    }
+    .rev-opt.opt-correct {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      color: #14532D;
+      font-weight: 600;
+    }
+    .rev-opt.opt-wrong {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+      color: #7F1D1D;
+      font-weight: 600;
+    }
+    .solution-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: #F8FAFC;
+      border-left: 3.5px solid var(--brand-black);
+      border-radius: 6px;
+      font-size: 0.88rem;
+      color: #334155;
+      white-space: pre-line;
+    }
+
+    /* Modals & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-box {
+      background: #FFFFFF;
+      border-radius: 14px;
+      max-width: 480px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+    }
+    .modal-title { font-size: 1.1rem; font-weight: 800; margin-bottom: 10px; color: var(--ink); }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+
+    .loader-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(255,255,255,0.88);
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid #E2E8F0;
+      border-top-color: var(--brand-red);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .toast {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--brand-black);
+      color: #FFFFFF;
+      padding: 12px 20px;
+      border-radius: 10px;
+      border: 1.5px solid #334155;
+      font-size: 0.9rem;
+      font-weight: 600;
+      z-index: 9999;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.32);
+      max-width: min(92vw, 440px);
+      text-align: center;
+    }
+
+    /* Dedicated Print / Watermarked PDF Styles (Pro Pass Only) */
+    #proPrintArea { display: none; }
+    .print-blocked-msg { display: none; }
+
+    @media print {
+      @page { size: A4 portrait; margin: 12mm 11mm; }
+      body:not(.pro-print-active) #appRoot,
+      body:not(.pro-print-active) #proPrintArea { display: none !important; }
+      body:not(.pro-print-active) .print-blocked-msg {
+        display: block !important;
+        text-align: center;
+        padding: 60px 20px;
+        font-size: 18px;
+        font-weight: 700;
+        color: #991B1B;
+      }
+
+      body.pro-print-active #appRoot,
+      body.pro-print-active .modal-backdrop,
+      body.pro-print-active .toast,
+      body.pro-print-active .loader-overlay { display: none !important; }
+
+      body.pro-print-active #proPrintArea {
+        display: block !important;
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .pdf-watermark-fixed {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 999;
+        display: flex;
+        flex-wrap: wrap;
+        align-content: space-around;
+        justify-content: space-around;
+        opacity: 0.085;
+      }
+      .pdf-wm-txt {
+        transform: rotate(-30deg);
+        font-size: 14px;
+        font-weight: 800;
+        color: #B91C1C;
+        padding: 46px 26px;
+        white-space: nowrap;
+      }
+      .pdf-header-box {
+        border: 1.5px solid #111827;
+        border-radius: 8px;
+        padding: 12px 14px;
+        margin-bottom: 14px;
+      }
+      .pdf-q-card {
+        border: 1px solid #CBD5E1;
+        border-radius: 8px;
+        padding: 10px 12px;
+        margin-bottom: 10px;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .pdf-opt {
+        padding: 5px 9px;
+        border-radius: 5px;
+        border: 1px solid #E2E8F0;
+        margin-bottom: 4px;
+        font-size: 12px;
+      }
+      .pdf-opt.opt-correct {
+        background: #DCFCE7 !important;
+        border-color: #86EFAC !important;
+        color: #14532D !important;
+        font-weight: 700;
+      }
+      .pdf-opt.opt-wrong {
+        background: #FEE2E2 !important;
+        border-color: #FCA5A5 !important;
+        color: #7F1D1D !important;
+        font-weight: 700;
+      }
+      .pdf-sol {
+        margin-top: 6px;
+        padding: 6px 9px;
+        background: #F8FAFC !important;
+        border-left: 3px solid #111827;
+        font-size: 11.5px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="print-blocked-msg">
+  EXAM MATTERS SECURITY ALERT: Printing / Saving PDF is restricted during live exams and Free Trial. Upgrade to Pro Pass (₹149) to download Watermarked Response Sheet PDF.
+</div>
+
+<div id="proPrintArea"></div>
+
+<div id="appRoot">
+  <!-- ================= DASHBOARD VIEW ================= -->
+  <div id="viewDashboard">
+    <nav class="navbar">
+      <div class="nav-inner">
+        <a href="#" class="brand" onclick="return false;">
+          <svg width="40" height="40" viewBox="0 0 64 64" aria-label="Exam Matters Logo">
+            <rect width="64" height="64" rx="14" fill="#DC2626"/>
+            <path d="M0 36 L64 20 L64 64 L0 64 Z" fill="#111827" opacity="0.22"/>
+            <text x="32" y="43" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="30" letter-spacing="-2">em</text>
+          </svg>
+          <div>
+            <div class="brand-title">Exam Matters</div>
+            <div class="brand-sub">GSSSB CCE Group-B Mains (Advt. 378/202526) CBT Portal</div>
+          </div>
+        </a>
+        <div class="nav-actions">
+          <a href="https://t.me/ExamMatters" target="_blank" rel="noopener" class="btn btn-telegram btn-sm">Join Telegram</a>
+          <button type="button" class="btn btn-whatsapp btn-sm" onclick="openWhatsAppPro()">WhatsApp: 99791 98228</button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container">
+      <div id="setupBanner" class="setup-banner hidden">
+        <strong>Admin Setup Required:</strong> Paste your <code>APPS_SCRIPT_URL</code> inside the <code>CONFIG</code> block at the top of <code>&lt;script&gt;</code> in <code>index.html</code>, then push to GitHub Pages.
+      </div>
+
+      <div class="dash-grid">
+        <!-- Left Main Panel -->
+        <div>
+          <!-- Candidate Details -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Candidate Login &amp; Access Pass</div>
+              <span class="badge badge-dark">Group-B Mains</span>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="inpName">Full Name</label>
+                <input id="inpName" class="input" type="text" placeholder="Enter your full name" maxlength="60" />
+              </div>
+              <div class="form-group">
+                <label for="inpMobile">Mobile Number (10 Digits)</label>
+                <input id="inpMobile" class="input" type="tel" placeholder="e.g. 9876543210" maxlength="10" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="inpCode">Access Code (Use <strong>MAINSFREE</strong> for 1 Free Full + 1 Free Mini Test, or Enter 8-Char Pro Pass Code)</label>
+              <div class="code-row">
+                <input id="inpCode" class="input" type="text" value="MAINSFREE" maxlength="12" placeholder="MAINSFREE or 8-Char Pro Code" />
+                <button type="button" class="btn btn-dark" onclick="checkQuotaStatus()">Verify</button>
+              </div>
+            </div>
+
+            <div id="quotaBox" class="quota-box">
+              <div>
+                <div style="font-size:0.86rem;font-weight:700;" id="quotaTitle">Free Trial Mode (MAINSFREE) — 1 Full Test + 1 Mini Test Free</div>
+                <div style="font-size:0.78rem;color:var(--muted);" id="quotaSub">Upgrade to Pro Pass (₹149) for 600 MCQs/Day (Full &amp; Mini Tests) &amp; Watermarked Response Sheet PDF</div>
+              </div>
+              <button id="btnGetProPass" type="button" class="btn btn-whatsapp btn-sm" onclick="openWhatsAppPro()">Get Pro Pass (₹149)</button>
+              <div id="quotaBarWrap" class="quota-bar-wrap hidden">
+                <div id="quotaBarFill" class="quota-bar-fill" style="width:100%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Exam Mode Selector -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Select Group-B Mains Mock Test Mode</div>
+              <span class="badge badge-green">No-Repeat Shield Active</span>
+            </div>
+
+            <!-- Full Mock Test -->
+            <div class="mode-box featured">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <div style="font-weight:800;font-size:1rem;">Full Mock Test (GSSSB Group-B Mains Pattern)</div>
+                <span class="badge badge-red">Counts in Today's Top-10</span>
+              </div>
+              <div class="mode-meta">
+                <span class="badge badge-dark">200 MCQs</span>
+                <span class="badge badge-dark">120 Minutes (2 Hours)</span>
+                <span class="badge badge-dark">+1 / -0.25 Marking</span>
+                <span class="badge badge-blue">10 Subjects As Per Advt. 378/202526</span>
+              </div>
+
+              <div class="syllabus-grid">
+                <div class="syllabus-item"><span>1. Indian State System &amp; Constitution</span><strong>20 Qs</strong></div>
+                <div class="syllabus-item"><span>2. Indian &amp; State Economy, NITI Aayog</span><strong>20 Qs</strong></div>
+                <div class="syllabus-item"><span>3. Public Admin &amp; Governance</span><strong>20 Qs</strong></div>
+                <div class="syllabus-item"><span>4. Discipline &amp; Ethics</span><strong>10 Qs</strong></div>
+                <div class="syllabus-item"><span>5. Various Government Schemes</span><strong>30 Qs</strong></div>
+                <div class="syllabus-item"><span>6. Current Affairs (Reg/Nat/Intl)</span><strong>30 Qs</strong></div>
+                <div class="syllabus-item"><span>7. History &amp; Geography of Gujarat</span><strong>20 Qs</strong></div>
+                <div class="syllabus-item"><span>8. Cultural Heritage of Gujarat</span><strong>10 Qs</strong></div>
+                <div class="syllabus-item"><span>9. Gujarati &amp; English</span><strong>20 Qs</strong></div>
+                <div class="syllabus-item"><span>10. Science, Environment &amp; IT</span><strong>20 Qs</strong></div>
+              </div>
+
+              <button id="btnStartFull" type="button" class="btn btn-primary btn-lg" onclick="startTest('FULL')">
+                Start Full Mock Test (200 MCQs — 120 Mins)
+              </button>
+            </div>
+
+            <!-- Subject-wise Mini Test -->
+            <div class="mode-box">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+                <div style="font-weight:800;font-size:1rem;">Subject-wise Mini Test (All 10 Mains Subjects)</div>
+                <span class="badge badge-amber">Targeted Practice</span>
+              </div>
+
+              <div style="font-size:0.8rem;font-weight:700;color:var(--muted);">1. Choose Mains Subject</div>
+              <div id="miniSubjectPills" class="pill-group">
+                <button type="button" class="pill-btn active" data-sub="Polity & Constitution" onclick="selectMiniSubject(this)">Polity &amp; Constitution</button>
+                <button type="button" class="pill-btn" data-sub="Economy & NITI Aayog" onclick="selectMiniSubject(this)">Economy &amp; NITI Aayog</button>
+                <button type="button" class="pill-btn" data-sub="Public Admin & Governance" onclick="selectMiniSubject(this)">Public Admin &amp; Gov</button>
+                <button type="button" class="pill-btn" data-sub="Discipline & Ethics" onclick="selectMiniSubject(this)">Discipline &amp; Ethics</button>
+                <button type="button" class="pill-btn" data-sub="Government Schemes" onclick="selectMiniSubject(this)">Government Schemes</button>
+                <button type="button" class="pill-btn" data-sub="Current Affairs" onclick="selectMiniSubject(this)">Current Affairs</button>
+                <button type="button" class="pill-btn" data-sub="History & Geo of Gujarat" onclick="selectMiniSubject(this)">Gujarat Hist &amp; Geo</button>
+                <button type="button" class="pill-btn" data-sub="Cultural Heritage of Gujarat" onclick="selectMiniSubject(this)">Gujarat Culture</button>
+                <button type="button" class="pill-btn" data-sub="Gujarati & English" onclick="selectMiniSubject(this)">Gujarati &amp; English</button>
+                <button type="button" class="pill-btn" data-sub="Science, Env & IT" onclick="selectMiniSubject(this)">Science, Env &amp; IT</button>
+              </div>
+
+              <div style="font-size:0.8rem;font-weight:700;color:var(--muted);">2. Choose Question Count (36 sec / MCQ — Exact Mains Speed)</div>
+              <div id="miniCountPills" class="pill-group">
+                <button type="button" class="pill-btn active" data-count="15" onclick="selectMiniCount(this)">15 MCQs (9m)</button>
+                <button type="button" class="pill-btn" data-count="20" onclick="selectMiniCount(this)">20 MCQs (12m)</button>
+                <button type="button" class="pill-btn" data-count="30" onclick="selectMiniCount(this)">30 MCQs (18m)</button>
+                <button type="button" class="pill-btn" data-count="50" onclick="selectMiniCount(this)">50 MCQs (30m)</button>
+              </div>
+
+              <button id="btnStartMini" type="button" class="btn btn-dark btn-lg" onclick="startTest('MINI')">
+                Start Mini Test (15 MCQs — Polity &amp; Constitution)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Sidebar: Daily Rank & Rules -->
+        <div>
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Today's Top-10 Rank</div>
+                <div style="font-size:0.74rem;color:var(--muted);">Full 200-MCQ Mains Mocks • Resets Daily 12:00 AM</div>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" onclick="loadDailyRank()">Refresh</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th class="num">#</th>
+                    <th>Candidate</th>
+                    <th class="num">Score</th>
+                    <th class="num">Time</th>
+                  </tr>
+                </thead>
+                <tbody id="dashRankBody">
+                  <tr><td colspan="4" style="text-align:center;color:var(--muted);padding:18px;">Loading today's leaderboard...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Previous Tests Taken</div>
+                <div style="font-size:0.74rem;color:var(--muted);">View score, 10-subject breakdown &amp; question review</div>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" onclick="loadStudentHistory()">Refresh</button>
+            </div>
+            <div id="dashHistoryBody" style="font-size:0.84rem;color:var(--muted);">
+              Enter your 10-digit Mobile Number &amp; click Verify to load your previous tests.
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Exam Rules &amp; Security</div>
+            </div>
+            <ul style="padding-left:18px;font-size:0.85rem;color:var(--muted);display:flex;flex-direction:column;gap:8px;">
+              <li><strong>Marking Scheme:</strong> +1.00 for every correct answer, -0.25 for every wrong answer, 0 for unattempted (200 Marks / 120 Mins).</li>
+              <li><strong>Free Trial (MAINSFREE):</strong> Includes <strong>1 Full Mock Test (200 MCQs)</strong> and <strong>1 Subject-wise Mini Test</strong> per device.</li>
+              <li><strong>No-Repeat Shield:</strong> Seen questions are tracked per student so MCQs never repeat until the full bank is covered.</li>
+              <li><strong>Anti-Cheat Firewall:</strong> Switching tabs/apps 3 times will automatically submit your exam.</li>
+              <li><strong>Pro Pass (₹149):</strong> 600 MCQs daily quota (resets 12:00 AM), bound strictly to 1 Mobile + 1 Device, includes Watermarked Response Sheet PDF with per-MCQ timing.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= LIVE EXAM VIEW ================= -->
+  <div id="viewExam" class="exam-shell hidden">
+    <div id="liveWatermark" class="watermark-layer"></div>
+
+    <div class="exam-topbar">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <svg width="32" height="32" viewBox="0 0 64 64">
+          <rect width="64" height="64" rx="14" fill="#DC2626"/>
+          <text x="32" y="43" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="30" letter-spacing="-2">em</text>
+        </svg>
+        <div>
+          <div id="examTitleTop" style="font-weight:800;font-size:0.95rem;">Full Mock Test (200 MCQs)</div>
+          <div id="examCandidateTop" style="font-size:0.74rem;color:#CBD5E1;"></div>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span id="tabWarnBadge" class="badge badge-amber">Warnings: 0/3</span>
+        <div id="examTimer" class="timer-pill">02:00:00</div>
+        <button type="button" class="btn btn-primary btn-sm" onclick="openSubmitConfirm()">Submit Test</button>
+      </div>
+    </div>
+
+    <div id="examSubjectTabs" class="subject-tabs"></div>
+
+    <div class="exam-body">
+      <div class="question-card">
+        <div class="q-meta">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong id="qNumLabel" style="font-size:0.96rem;">Question 1 of 200</strong>
+            <span id="qSubLabel" class="badge badge-blue">Polity &amp; Constitution</span>
+            <span id="qIdLabel" class="badge badge-dark">ID: MAINS-0001</span>
+          </div>
+          <span class="badge badge-green">+1.00 / -0.25</span>
+        </div>
+
+        <div id="qTextDisplay" class="q-text"></div>
+        <div id="qImgContainer"></div>
+        <div id="qOptionsDisplay" class="options-stack"></div>
+
+        <div class="q-footer">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="prevQuestion()">Previous</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="clearResponse()">Clear Response</button>
+            <button type="button" class="btn btn-amber btn-sm" onclick="markReviewNext()">Mark for Review &amp; Next</button>
+          </div>
+          <button type="button" class="btn btn-green" onclick="saveAndNext()">Save &amp; Next</button>
+        </div>
+      </div>
+
+      <div class="palette-card">
+        <div style="font-weight:800;font-size:0.92rem;margin-bottom:10px;">Question Palette</div>
+        <div class="palette-legend">
+          <div class="leg-item"><span class="leg-dot" style="background:#16A34A;"></span> Answered (<span id="cntAns">0</span>)</div>
+          <div class="leg-item"><span class="leg-dot" style="background:#EF4444;"></span> Not Ans (<span id="cntNotAns">0</span>)</div>
+          <div class="leg-item"><span class="leg-dot" style="background:#F59E0B;"></span> Marked (<span id="cntMarked">0</span>)</div>
+          <div class="leg-item"><span class="leg-dot" style="background:#E2E8F0;border:1px solid #94A3B8;"></span> Unvisited (<span id="cntUnvis">0</span>)</div>
+        </div>
+        <div id="paletteGrid" class="palette-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= RESULT VIEW ================= -->
+  <div id="viewResult" class="hidden">
+    <nav class="navbar">
+      <div class="nav-inner">
+        <div class="brand">
+          <svg width="36" height="36" viewBox="0 0 64 64">
+            <rect width="64" height="64" rx="14" fill="#DC2626"/>
+            <text x="32" y="43" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="30" letter-spacing="-2">em</text>
+          </svg>
+          <div>
+            <div class="brand-title">Performance Analysis</div>
+            <div id="resSubtitle" class="brand-sub">Exam Matters — GSSSB CCE Group-B Mains</div>
+          </div>
+        </div>
+        <div class="nav-actions">
+          <button id="btnDownloadPdf" type="button" class="btn btn-primary btn-sm" onclick="handlePdfDownload()">Download Watermarked Response Sheet PDF</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="returnToDashboard()">Dashboard</button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container">
+      <div id="resKpiGrid" class="kpi-grid"></div>
+
+      <!-- Section-wise Performance Table -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Section-wise Performance (10 Mains Subjects)</div>
+          <span id="resPlanBadge" class="badge badge-dark">FREE</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Subject</th>
+                <th class="num">Total</th>
+                <th class="num">Attempted</th>
+                <th class="num">Unattempted</th>
+                <th class="num">Correct</th>
+                <th class="num">Wrong</th>
+                <th class="num">Score</th>
+                <th class="num">Time Taken</th>
+                <th class="num">Avg / Q</th>
+              </tr>
+            </thead>
+            <tbody id="resSectionBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Today's Top-10 on Result Screen (for Full Mocks) -->
+      <div id="resRankCard" class="card hidden">
+        <div class="card-header">
+          <div class="card-title">Today's Top-10 Daily Rank</div>
+          <span class="badge badge-red">Live Leaderboard</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="num">Rank</th>
+                <th>Candidate Name</th>
+                <th class="num">Score</th>
+                <th class="num">Time</th>
+              </tr>
+            </thead>
+            <tbody id="resRankBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Detailed Question Review -->
+      <div class="card">
+        <div class="card-header" style="flex-wrap:wrap;">
+          <div class="card-title">Question-wise Solutions &amp; Timing</div>
+          <div id="reviewFilterPills" style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="pill-btn active" onclick="filterReview('ALL', this)">All</button>
+            <button type="button" class="pill-btn" onclick="filterReview('CORRECT', this)">Correct</button>
+            <button type="button" class="pill-btn" onclick="filterReview('WRONG', this)">Wrong</button>
+            <button type="button" class="pill-btn" onclick="filterReview('UNATTEMPTED', this)">Unattempted</button>
+            <button type="button" class="pill-btn" onclick="filterReview('SLOW', this)">High Time (&gt;45s)</button>
+          </div>
+        </div>
+        <div id="resReviewList"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= MODALS ================= -->
+<div id="modalUpgrade" class="modal-backdrop hidden">
+  <div class="modal-box">
+    <div class="modal-title" style="color:var(--brand-red);">Unlock Exam Matters Group-B Mains Pro Pass (₹149)</div>
+    <p id="upgradeMsg" style="font-size:0.9rem;color:var(--muted);margin-bottom:12px;">
+      Your Free Trial (1 Full Mock + 1 Mini Test) is complete. Upgrade to Pro Pass for just ₹149 to unlock 600 MCQs/day (Full 200-MCQ &amp; Mini Tests) and Watermarked Response Sheet PDF downloads with per-MCQ timing analysis.
+    </p>
+    <div style="background:#F8FAFC;border:1px solid var(--border);border-radius:10px;padding:12px;font-size:0.84rem;margin-bottom:14px;">
+      <strong>How to Activate:</strong><br/>
+      1. Click the WhatsApp button below (your Name &amp; Mobile are auto-filled).<br/>
+      2. Complete ₹149 payment &amp; send screenshot on WhatsApp.<br/>
+      3. Receive your unique 8-character Pro Pass code instantly!
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-outline" onclick="closeModal('modalUpgrade')">Close</button>
+      <button type="button" class="btn btn-whatsapp" onclick="openWhatsAppPro()">Buy Pro Pass on WhatsApp (₹149)</button>
+    </div>
+  </div>
+</div>
+
+<div id="modalSubmit" class="modal-backdrop hidden">
+  <div class="modal-box">
+    <div class="modal-title">Confirm Exam Submission</div>
+    <p id="submitSummaryText" style="font-size:0.92rem;color:var(--muted);"></p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-outline" onclick="closeModal('modalSubmit')">Cancel</button>
+      <button type="button" class="btn btn-primary" onclick="finalizeExam('MANUAL')">Yes, Submit Exam</button>
+    </div>
+  </div>
+</div>
+
+<div id="modalWarning" class="modal-backdrop hidden">
+  <div class="modal-box">
+    <div class="modal-title" style="color:var(--brand-red);">Anti-Cheat Security Warning</div>
+    <p id="warningModalText" style="font-size:0.92rem;color:var(--ink);"></p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-primary" onclick="closeModal('modalWarning')">Return to Exam</button>
+    </div>
+  </div>
+</div>
+
+<div id="modalReport" class="modal-backdrop hidden">
+  <div class="modal-box">
+    <div class="modal-title">Report Question Error</div>
+    <div id="reportMeta" style="font-size:0.84rem;color:var(--muted);margin-bottom:10px;"></div>
+    <div class="form-group">
+      <label for="inpReportNote">Describe the mistake (e.g., Correct answer should be C / Typo in Option B)</label>
+      <textarea id="inpReportNote" class="input" rows="3" maxlength="400" placeholder="Write details here..."></textarea>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-outline" onclick="closeModal('modalReport')">Cancel</button>
+      <button type="button" class="btn btn-primary" onclick="submitErrorReport()">Submit Report</button>
+    </div>
+  </div>
+</div>
+
+<div id="loaderOverlay" class="loader-overlay hidden">
+  <div class="spinner"></div>
+  <div id="loaderText">Loading...</div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script>
+/* ============================================================================
+   ADMIN CONFIGURATION — PASTE YOUR APPS SCRIPT WEB APP URL BELOW
+   ============================================================================ */
+const CONFIG = {
+  APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbwHJBLR8foJ1ucuKOlVwN-O5yJ9ogjH92yhkQ-Cn0fImEouPe64MQzel480RD_r8bhh/exec",
+  WHATSAPP_NUMBER: "919979198228",
+  TELEGRAM_URL: "https://t.me/ExamMatters",
+  PORTAL_NAME: "Exam Matters",
+  EXAM_LABEL: "GSSSB CCE Group-B Mains",
+  FREE_CODE: "MAINSFREE",
+  PRO_PRICE: "₹149",
+  DAILY_MCQ_QUOTA: 600,
+  FREE_FULL_LIMIT: 1,
+  FREE_MINI_LIMIT: 1
+};
+
+/* Exact 10-Subject Blueprint as per Advt. No. 378/202526 (Total = 200 MCQs, 120 Mins) */
+const FULL_PATTERN = [
+  { subject: "Polity & Constitution", count: 20 },
+  { subject: "Economy & NITI Aayog", count: 20 },
+  { subject: "Public Admin & Governance", count: 20 },
+  { subject: "Discipline & Ethics", count: 10 },
+  { subject: "Government Schemes", count: 30 },
+  { subject: "Current Affairs", count: 30 },
+  { subject: "History & Geo of Gujarat", count: 20 },
+  { subject: "Cultural Heritage of Gujarat", count: 10 },
+  { subject: "Gujarati & English", count: 20 },
+  { subject: "Science, Env & IT", count: 20 }
+];
+
+/* ================= GLOBAL STATE ================= */
+const STATE = {
+  deviceId: "",
+  questionBank: [],
+  bankLoaded: false,
+  selectedMiniSubject: "Polity & Constitution",
+  selectedMiniCount: 15,
+  quotaInfo: {
+    plan: "FREE",
+    freeFullRemaining: 1,
+    freeMiniRemaining: 1,
+    dailyQuotaRemaining: 600
+  },
+
+  // Active Exam Session
+  examActive: false,
+  sessionId: "",
+  plan: "FREE",
+  testType: "FULL",
+  studentName: "",
+  studentMobile: "",
+  accessCode: "MAINSFREE",
+  questions: [],
+  answers: [],       // "A" | "B" | "C" | "D" | null
+  visited: [],       // boolean
+  marked: [],        // boolean
+  timeSpent: [],     // float seconds per MCQ
+  currentIdx: 0,
+  qEnteredAt: 0,
+  examStartedAt: 0,
+  durationSec: 7200,
+  remainingSec: 7200,
+  timerInterval: null,
+  tabWarnings: 0,
+  lastBlurAt: 0,
+
+  // Results & Report Modal
+  lastResult: null,
+  reportTarget: null
+};
+
+/* ================= INIT ================= */
+window.addEventListener("DOMContentLoaded", async () => {
+  checkConfigBanner();
+  restoreSavedProfile();
+  STATE.deviceId = await generateHardwareDeviceId();
+  loadDailyRank();
+  setupSecurityListeners();
+  setupAutoLeadCapture();
+});
+
+let lastCapturedLeadKey = "";
+function setupAutoLeadCapture() {
+  const nameEl = document.getElementById("inpName");
+  const mobEl = document.getElementById("inpMobile");
+  const triggerSilentCapture = () => {
+    const mobile = cleanMobile(mobEl.value);
+    const name = nameEl.value.trim();
+    if (mobile.length !== 10) return;
+    const key = mobile + "|" + name;
+    if (key === lastCapturedLeadKey) return;
+    lastCapturedLeadKey = key;
+    saveProfile();
+    apiPost({
+      action: "checkQuota",
+      name: name,
+      mobile: mobile,
+      deviceId: STATE.deviceId,
+      code: (document.getElementById("inpCode").value.trim() || CONFIG.FREE_CODE).toUpperCase()
+    }).then(res => {
+      if (res && res.status === "ok") {
+        STATE.assignedProCode = res.assignedCode || "";
+        updateQuotaUI(res);
+        loadStudentHistory(mobile);
+      } else if (res && res.status === "error" && res.message) {
+        showToast(res.message);
+      }
+    }).catch(() => {});
+  };
+
+  mobEl.addEventListener("input", () => {
+    if (cleanMobile(mobEl.value).length === 10) triggerSilentCapture();
+  });
+  mobEl.addEventListener("blur", triggerSilentCapture);
+  nameEl.addEventListener("blur", triggerSilentCapture);
+
+  if (cleanMobile(mobEl.value).length === 10) {
+    triggerSilentCapture();
+  }
+}
+
+function isConfigured() {
+  return CONFIG.APPS_SCRIPT_URL.startsWith("https://");
+}
+
+function checkConfigBanner() {
+  if (!isConfigured()) {
+    document.getElementById("setupBanner").classList.remove("hidden");
+  }
+}
+
+function restoreSavedProfile() {
+  try {
+    const saved = JSON.parse(localStorage.getItem("em_mains_profile_v1") || "{}");
+    if (saved.name) document.getElementById("inpName").value = saved.name;
+    if (saved.mobile) document.getElementById("inpMobile").value = saved.mobile;
+    if (saved.code) document.getElementById("inpCode").value = saved.code;
+  } catch (e) {}
+}
+
+function saveProfile() {
+  try {
+    localStorage.setItem("em_mains_profile_v1", JSON.stringify({
+      name: document.getElementById("inpName").value.trim(),
+      mobile: document.getElementById("inpMobile").value.trim(),
+      code: document.getElementById("inpCode").value.trim().toUpperCase()
+    }));
+  } catch (e) {}
+}
+
+/* ================= LOCAL FREE TRIAL TRACKER (1 FULL + 1 MINI) ================= */
+function getLocalFreeUsage(mobile) {
+  try {
+    const key = "em_mains_free_usage_" + (mobile || STATE.deviceId || "guest");
+    const raw = JSON.parse(localStorage.getItem(key) || "{}");
+    return {
+      fullUsed: Number(raw.fullUsed || 0),
+      miniUsed: Number(raw.miniUsed || 0)
+    };
+  } catch (e) {
+    return { fullUsed: 0, miniUsed: 0 };
+  }
+}
+
+function markLocalFreeUsed(mobile, testType) {
+  try {
+    const key = "em_mains_free_usage_" + (mobile || STATE.deviceId || "guest");
+    const cur = getLocalFreeUsage(mobile);
+    if (testType === "FULL") cur.fullUsed += 1;
+    else cur.miniUsed += 1;
+    localStorage.setItem(key, JSON.stringify(cur));
+  } catch (e) {}
+}
+
+/* ================= HARDWARE-ONLY DEVICE ID ================= */
+async function generateHardwareDeviceId() {
+  let gpuInfo = "nogpu";
+  try {
+    const canvas = document.createElement("canvas");
+    const gl = canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
+    if (gl) {
+      const dbg = gl.getExtension("WEBGL_debug_renderer_info");
+      if (dbg) {
+        gpuInfo = gl.getParameter(dbg.UNMASKED_VENDOR_WEBGL) + "|" + gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL);
+      }
+    }
+  } catch (e) {}
+
+  const raw = [
+    screen.width,
+    screen.height,
+    screen.colorDepth,
+    navigator.hardwareConcurrency || 0,
+    navigator.deviceMemory || 0,
+    navigator.maxTouchPoints || 0,
+    navigator.platform || "",
+    Intl.DateTimeFormat().resolvedOptions().timeZone || "",
+    gpuInfo
+  ].join("||");
+
+  try {
+    if (window.crypto && window.crypto.subtle) {
+      const buf = new TextEncoder().encode(raw);
+      const hashBuf = await crypto.subtle.digest("SHA-256", buf);
+      const hex = Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, "0")).join("");
+      return "EM-" + hex.slice(0, 20).toUpperCase();
+    }
+  } catch (e) {}
+
+  let h = 2166136261;
+  for (let i = 0; i < raw.length; i++) {
+    h ^= raw.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return "EM-" + (h >>> 0).toString(16).toUpperCase().padStart(8, "0");
+}
+
+/* ================= API HELPER ================= */
+async function apiPost(payload) {
+  if (!CONFIG.APPS_SCRIPT_URL.startsWith("https://")) {
+    throw new Error("Admin has not configured Apps Script Web App URL yet.");
+  }
+  const resp = await fetch(CONFIG.APPS_SCRIPT_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(payload)
+  });
+  return await resp.json();
+}
+
+async function apiGet(params) {
+  if (!CONFIG.APPS_SCRIPT_URL.startsWith("https://")) {
+    return { status: "unconfigured", top10: [] };
+  }
+  const sep = CONFIG.APPS_SCRIPT_URL.includes("?") ? "&" : "?";
+  const resp = await fetch(CONFIG.APPS_SCRIPT_URL + sep + params);
+  return await resp.json();
+}
+
+/* ================= QUOTA CHECK & DAILY RANK ================= */
+async function checkQuotaStatus() {
+  saveProfile();
+  const name = document.getElementById("inpName").value.trim();
+  const mobile = cleanMobile(document.getElementById("inpMobile").value);
+  const code = (document.getElementById("inpCode").value.trim() || CONFIG.FREE_CODE).toUpperCase();
+
+  if (mobile.length !== 10) {
+    showToast("Please enter a valid 10-digit Mobile Number first.");
+    return;
+  }
+
+  showLoader("Verifying pass & daily quota...");
+  try {
+    const res = await apiPost({
+      action: "checkQuota",
+      name: name,
+      mobile: mobile,
+      deviceId: STATE.deviceId,
+      code: code
+    });
+    hideLoader();
+
+    if (res.assignedCode) STATE.assignedProCode = res.assignedCode;
+
+    if (res.status === "ok") {
+      if (res.autoUpgraded && res.assignedCode) {
+        document.getElementById("inpCode").value = res.assignedCode;
+        saveProfile();
+      }
+      updateQuotaUI(res);
+      loadStudentHistory(mobile);
+      showToast(res.plan === "PRO" ? "Pro Pass Verified!" : "Registered & Free Trial Status Updated.");
+    } else if (res.status === "blocked" || res.status === "pending") {
+      showToast(res.message);
+    } else {
+      showToast(res.message || "Could not verify code.");
+    }
+  } catch (err) {
+    hideLoader();
+    showToast(err.message);
+  }
+}
+
+function updateQuotaUI(res) {
+  const title = document.getElementById("quotaTitle");
+  const sub = document.getElementById("quotaSub");
+  const barWrap = document.getElementById("quotaBarWrap");
+  const barFill = document.getElementById("quotaBarFill");
+  const proBtn = document.getElementById("btnGetProPass");
+
+  if (res.plan === "PRO") {
+    const rem = Number(res.dailyQuotaRemaining ?? CONFIG.DAILY_MCQ_QUOTA);
+    STATE.quotaInfo = { plan: "PRO", dailyQuotaRemaining: rem };
+    title.innerHTML = `Pro Pass Active — <span style="color:var(--green);">Today's MCQ Quota: ${rem} / ${CONFIG.DAILY_MCQ_QUOTA} Left</span>`;
+    sub.textContent = "Resets automatically at 12:00 AM midnight • Watermarked PDF Unlocked";
+    if (proBtn) proBtn.classList.add("hidden");
+    barWrap.classList.remove("hidden");
+    const pct = Math.max(0, Math.min(100, (rem / CONFIG.DAILY_MCQ_QUOTA) * 100));
+    barFill.style.width = pct + "%";
+    barFill.style.background = rem < 100 ? "var(--brand-red)" : "var(--green)";
+    applyQuotaButtonLimits(rem);
+  } else {
+    const mobile = cleanMobile(document.getElementById("inpMobile").value);
+    const localUsage = getLocalFreeUsage(mobile);
+    const fullRem = res.freeFullRemaining !== undefined
+      ? Number(res.freeFullRemaining)
+      : Math.max(0, CONFIG.FREE_FULL_LIMIT - localUsage.fullUsed);
+    const miniRem = res.freeMiniRemaining !== undefined
+      ? Number(res.freeMiniRemaining)
+      : Math.max(0, CONFIG.FREE_MINI_LIMIT - localUsage.miniUsed);
+
+    STATE.quotaInfo = {
+      plan: "FREE",
+      freeFullRemaining: fullRem,
+      freeMiniRemaining: miniRem,
+      dailyQuotaRemaining: CONFIG.DAILY_MCQ_QUOTA
+    };
+    title.innerHTML = `Free Trial Mode — <span style="color:${(fullRem + miniRem) > 0 ? 'var(--blue)' : 'var(--brand-red)'};">${fullRem} Full Test &amp; ${miniRem} Mini Test Left</span>`;
+    sub.textContent = `Upgrade to Pro Pass (${CONFIG.PRO_PRICE}) for ${CONFIG.DAILY_MCQ_QUOTA} MCQs/day & Watermarked Response Sheet PDF`;
+    if (proBtn) proBtn.classList.remove("hidden");
+    barWrap.classList.add("hidden");
+    applyQuotaButtonLimits(CONFIG.DAILY_MCQ_QUOTA);
+  }
+}
+
+function applyQuotaButtonLimits(remainingMcqs) {
+  document.getElementById("btnStartFull").disabled = remainingMcqs < 200;
+  const pills = document.querySelectorAll("#miniCountPills .pill-btn");
+  let firstValid = null;
+  pills.forEach(p => {
+    const c = Number(p.dataset.count);
+    p.disabled = c > remainingMcqs;
+    if (!p.disabled && !firstValid) firstValid = p;
+  });
+  if (STATE.selectedMiniCount > remainingMcqs && firstValid) {
+    selectMiniCount(firstValid);
+  }
+  document.getElementById("btnStartMini").disabled = remainingMcqs < 15;
+}
+
+async function loadDailyRank() {
+  const tbody = document.getElementById("dashRankBody");
+  try {
+    const res = await apiGet("action=getDailyRank");
+    renderRankTable(tbody, res.top10 || []);
+  } catch (e) {
+    tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:16px;">Leaderboard available once connected.</td></tr>`;
+  }
+}
+
+function renderRankTable(tbody, list) {
+  if (!list || list.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:18px;">No Full Mock submissions yet today. Be the #1 Ranker!</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = list.map(item => `
+    <tr>
+      <td class="num"><strong>#${item.rank}</strong></td>
+      <td><strong>${escapeHtml(item.name)}</strong></td>
+      <td class="num" style="color:var(--green);font-weight:800;">${escapeHtml(item.score)}</td>
+      <td class="num">${escapeHtml(item.time)}</td>
+    </tr>
+  `).join("");
+}
+
+/* ================= MINI TEST SELECTORS ================= */
+function selectMiniSubject(btn) {
+  document.querySelectorAll("#miniSubjectPills .pill-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  STATE.selectedMiniSubject = btn.dataset.sub;
+  updateMiniButtonLabel();
+}
+
+function selectMiniCount(btn) {
+  if (btn.disabled) return;
+  document.querySelectorAll("#miniCountPills .pill-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  STATE.selectedMiniCount = Number(btn.dataset.count);
+  updateMiniButtonLabel();
+}
+
+function updateMiniButtonLabel() {
+  document.getElementById("btnStartMini").textContent =
+    `Start Mini Test (${STATE.selectedMiniCount} MCQs — ${STATE.selectedMiniSubject})`;
+}
+
+/* ================= PER-STUDENT "NO REPEAT MCQ" SHIELD ================= */
+function getSeenSet(mobile) {
+  try {
+    const arr = JSON.parse(localStorage.getItem("em_mains_seen_v1_" + mobile) || "[]");
+    return new Set(arr);
+  } catch (e) {
+    return new Set();
+  }
+}
+
+function saveSeenSet(mobile, setObj) {
+  try {
+    localStorage.setItem("em_mains_seen_v1_" + mobile, JSON.stringify(Array.from(setObj)));
+  } catch (e) {}
+}
+
+/* ================= START TEST FLOW ================= */
+async function startTest(testType) {
+  saveProfile();
+  const name = document.getElementById("inpName").value.trim();
+  const mobile = cleanMobile(document.getElementById("inpMobile").value);
+  const code = (document.getElementById("inpCode").value.trim() || CONFIG.FREE_CODE).toUpperCase();
+
+  if (!name || name.length < 2) {
+    showToast("Please enter your full name.");
+    return;
+  }
+  if (mobile.length !== 10) {
+    showToast("Please enter a valid 10-digit mobile number.");
+    return;
+  }
+
+  // Client-side guard for Free Trial (1 Full Mock + 1 Mini Test)
+  if (code === CONFIG.FREE_CODE || code === "CCEFREE") {
+    const localUsage = getLocalFreeUsage(mobile);
+    if (testType === "FULL" && localUsage.fullUsed >= CONFIG.FREE_FULL_LIMIT) {
+      document.getElementById("upgradeMsg").textContent =
+        `You have already used your 1 Free Full Mock Test (200 MCQs). Upgrade to Group-B Mains Pro Pass (${CONFIG.PRO_PRICE}) for ${CONFIG.DAILY_MCQ_QUOTA} MCQs/day & Watermarked Response Sheet PDF!`;
+      openModal("modalUpgrade");
+      return;
+    }
+    if (testType === "MINI" && localUsage.miniUsed >= CONFIG.FREE_MINI_LIMIT) {
+      document.getElementById("upgradeMsg").textContent =
+        `You have already used your 1 Free Subject-wise Mini Test. Upgrade to Group-B Mains Pro Pass (${CONFIG.PRO_PRICE}) for unlimited subject practice (${CONFIG.DAILY_MCQ_QUOTA} MCQs/day)!`;
+      openModal("modalUpgrade");
+      return;
+    }
+  }
+
+  const mcqsCount = testType === "FULL" ? 200 : STATE.selectedMiniCount;
+  const seenSet = getSeenSet(mobile);
+  showLoader("Verifying access & fetching Group-B Mains paper...");
+
+  try {
+    const res = await apiPost({
+      action: "verifyAndStartTest",
+      name: name,
+      mobile: mobile,
+      deviceId: STATE.deviceId,
+      code: code,
+      testType: testType,
+      subject: STATE.selectedMiniSubject,
+      mcqsCount: mcqsCount,
+      pattern: testType === "FULL" ? FULL_PATTERN : null,
+      seenIds: Array.from(seenSet)
+    });
+    hideLoader();
+
+    if (res.status === "upgrade_required") {
+      if (res.assignedCode) STATE.assignedProCode = res.assignedCode;
+      document.getElementById("upgradeMsg").textContent = res.message;
+      openModal("modalUpgrade");
+      return;
+    }
+    if (res.status !== "ok") {
+      showToast(res.message || "Unable to start exam.");
+      return;
+    }
+
+    if (res.plan !== "PRO") {
+      markLocalFreeUsed(mobile, testType);
+    }
+    updateQuotaUI(res);
+
+    const paper = Array.isArray(res.questions) ? res.questions : [];
+    if (paper.length === 0) {
+      showToast("No questions available for the selected subject.");
+      return;
+    }
+
+    if (paper.length >= STATE.questionBank.length && STATE.questionBank.length > 0) {
+      seenSet.clear();
+    }
+    paper.forEach(q => {
+      if (q && q.qId) seenSet.add(q.qId);
+    });
+    saveSeenSet(mobile, seenSet);
+
+    // Initialize Exam State (200 MCQs = 120 Mins; Mini Test = 36 sec/MCQ)
+    STATE.examActive = true;
+    STATE.sessionId = res.sessionId;
+    STATE.plan = res.plan;
+    STATE.testType = testType;
+    STATE.studentName = name;
+    STATE.studentMobile = mobile;
+    STATE.accessCode = code;
+    STATE.questions = paper;
+    STATE.answers = new Array(paper.length).fill(null);
+    STATE.visited = new Array(paper.length).fill(false);
+    STATE.marked = new Array(paper.length).fill(false);
+    STATE.timeSpent = new Array(paper.length).fill(0);
+    STATE.currentIdx = 0;
+    STATE.tabWarnings = 0;
+    STATE.durationSec = testType === "FULL" ? (120 * 60) : (paper.length * 36);
+    STATE.remainingSec = STATE.durationSec;
+    STATE.examStartedAt = Date.now();
+    STATE.qEnteredAt = Date.now();
+
+    enterExamScreen();
+  } catch (err) {
+    hideLoader();
+    showToast(err.message || "Network error. Please try again.");
+  }
+}
+
+/* ================= LIVE EXAM RENDER & CONTROLS ================= */
+function enterExamScreen() {
+  document.body.classList.add("exam-locked");
+  document.getElementById("viewDashboard").classList.add("hidden");
+  document.getElementById("viewResult").classList.add("hidden");
+  document.getElementById("viewExam").classList.remove("hidden");
+
+  document.getElementById("examTitleTop").textContent =
+    STATE.testType === "FULL"
+      ? `Group-B Mains Full Mock (${STATE.questions.length} MCQs)`
+      : `Mini Test — ${STATE.selectedMiniSubject} (${STATE.questions.length} MCQs)`;
+  document.getElementById("examCandidateTop").textContent =
+    `${STATE.studentName} • ${STATE.studentMobile} • ${STATE.plan === "PRO" ? "PRO PASS" : "FREE TRIAL"}`;
+  document.getElementById("tabWarnBadge").textContent = "Warnings: 0/3";
+
+  buildLiveWatermark();
+  buildSubjectTabs();
+  loadQuestion(0);
+  startCountdown();
+  window.scrollTo(0, 0);
+}
+
+function buildLiveWatermark() {
+  const wmText = `EXAM MATTERS • ${STATE.studentName} • ${STATE.studentMobile}`;
+  let html = "";
+  for (let i = 0; i < 18; i++) {
+    html += `<div class="wm-item">${escapeHtml(wmText)}</div>`;
+  }
+  document.getElementById("liveWatermark").innerHTML = html;
+}
+
+function buildSubjectTabs() {
+  const container = document.getElementById("examSubjectTabs");
+  const subjects = [];
+  STATE.questions.forEach((q, idx) => {
+    const found = subjects.find(s => s.name === q.subject);
+    if (!found) {
+      subjects.push({ name: q.subject, startIdx: idx, count: 1 });
+    } else {
+      found.count++;
+    }
+  });
+
+  container.innerHTML = subjects.map(s => `
+    <button type="button" class="sub-tab" data-sub="${escapeHtml(s.name)}" onclick="jumpToSubject('${escapeHtml(s.name)}')">
+      ${escapeHtml(s.name)} (${s.count})
+    </button>
+  `).join("");
+}
+
+function jumpToSubject(subName) {
+  const idx = STATE.questions.findIndex(q => q.subject === subName);
+  if (idx >= 0) {
+    recordCurrentQuestionTime();
+    loadQuestion(idx);
+  }
+}
+
+function recordCurrentQuestionTime() {
+  if (!STATE.examActive || !STATE.qEnteredAt) return;
+  const elapsed = (Date.now() - STATE.qEnteredAt) / 1000;
+  if (elapsed > 0 && elapsed < 3600) {
+    STATE.timeSpent[STATE.currentIdx] += elapsed;
+  }
+  STATE.qEnteredAt = Date.now();
+}
+
+function loadQuestion(idx) {
+  STATE.currentIdx = idx;
+  STATE.visited[idx] = true;
+  STATE.qEnteredAt = Date.now();
+
+  const q = STATE.questions[idx];
+  document.getElementById("qNumLabel").textContent = `Question ${idx + 1} of ${STATE.questions.length}`;
+  document.getElementById("qSubLabel").textContent = q.subject;
+  document.getElementById("qIdLabel").textContent = `ID: ${q.qId}`;
+
+  const { cleanText, imgUrls } = extractImageUrls(q.question);
+  document.getElementById("qTextDisplay").innerHTML = formatRichText(cleanText);
+  document.getElementById("qImgContainer").innerHTML = imgUrls
+    .map(u => `<img src="${escapeHtml(u)}" class="q-img" alt="Question figure" loading="lazy" />`)
+    .join("");
+
+  const keys = ["A", "B", "C", "D"];
+  document.getElementById("qOptionsDisplay").innerHTML = keys.map(k => {
+    const sel = STATE.answers[idx] === k ? "selected" : "";
+    return `
+      <button type="button" class="opt-btn ${sel}" onclick="selectOption('${k}')">
+        <span class="opt-key">${k}</span>
+        <span>${escapeHtml(q.options[k])}</span>
+      </button>
+    `;
+  }).join("");
+
+  document.querySelectorAll("#examSubjectTabs .sub-tab").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.sub === q.subject);
+  });
+
+  renderPalette();
+}
+
+function selectOption(optKey) {
+  STATE.answers[STATE.currentIdx] = optKey;
+  loadQuestion(STATE.currentIdx);
+}
+
+function clearResponse() {
+  STATE.answers[STATE.currentIdx] = null;
+  STATE.marked[STATE.currentIdx] = false;
+  loadQuestion(STATE.currentIdx);
+}
+
+function markReviewNext() {
+  STATE.marked[STATE.currentIdx] = true;
+  recordCurrentQuestionTime();
+  if (STATE.currentIdx < STATE.questions.length - 1) {
+    loadQuestion(STATE.currentIdx + 1);
+  } else {
+    renderPalette();
+    showToast("Marked for review. You are on the last question.");
+  }
+}
+
+function saveAndNext() {
+  STATE.marked[STATE.currentIdx] = false;
+  recordCurrentQuestionTime();
+  if (STATE.currentIdx < STATE.questions.length - 1) {
+    loadQuestion(STATE.currentIdx + 1);
+  } else {
+    renderPalette();
+    showToast("Reached the last question. Click Submit Test when ready.");
+  }
+}
+
+function prevQuestion() {
+  if (STATE.currentIdx > 0) {
+    recordCurrentQuestionTime();
+    loadQuestion(STATE.currentIdx - 1);
+  }
+}
+
+function jumpQuestion(idx) {
+  recordCurrentQuestionTime();
+  loadQuestion(idx);
+}
+
+function renderPalette() {
+  let ans = 0, notAns = 0, marked = 0, unvis = 0;
+  const html = STATE.questions.map((_, i) => {
+    let cls = "";
+    if (STATE.marked[i]) { cls = "marked"; marked++; }
+    else if (STATE.answers[i]) { cls = "answered"; ans++; }
+    else if (STATE.visited[i]) { cls = "not-answered"; notAns++; }
+    else { unvis++; }
+    if (i === STATE.currentIdx) cls += " current";
+    return `<button type="button" class="pal-btn ${cls}" onclick="jumpQuestion(${i})">${i + 1}</button>`;
+  }).join("");
+
+  document.getElementById("paletteGrid").innerHTML = html;
+  document.getElementById("cntAns").textContent = ans;
+  document.getElementById("cntNotAns").textContent = notAns;
+  document.getElementById("cntMarked").textContent = marked;
+  document.getElementById("cntUnvis").textContent = unvis;
+}
+
+function startCountdown() {
+  clearInterval(STATE.timerInterval);
+  updateTimerDisplay();
+  STATE.timerInterval = setInterval(() => {
+    STATE.remainingSec--;
+    updateTimerDisplay();
+    if (STATE.remainingSec <= 0) {
+      clearInterval(STATE.timerInterval);
+      finalizeExam("TIME_UP");
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const s = Math.max(0, STATE.remainingSec);
+  const hrs = Math.floor(s / 3600);
+  const mins = Math.floor((s % 3600) / 60);
+  const secs = s % 60;
+  const el = document.getElementById("examTimer");
+  el.textContent = `${String(hrs).padStart(2, "0")}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+  el.classList.toggle("danger", s <= 300);
+}
+
+/* ================= ANTI-CHEAT SECURITY LISTENERS ================= */
+function setupSecurityListeners() {
+  document.addEventListener("contextmenu", e => {
+    if (STATE.examActive) e.preventDefault();
+  });
+  document.addEventListener("copy", e => {
+    if (STATE.examActive) { e.preventDefault(); showToast("Copying is disabled during exam."); }
+  });
+  document.addEventListener("cut", e => {
+    if (STATE.examActive) e.preventDefault();
+  });
+  document.addEventListener("keydown", e => {
+    if (!STATE.examActive) return;
+    const key = (e.key || "").toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && ["p", "c", "s", "u", "a"].includes(key)) {
+      e.preventDefault();
+      showToast("Shortcut blocked for exam security.");
+    }
+    if (e.key === "F12") e.preventDefault();
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (!STATE.examActive || document.visibilityState !== "hidden") return;
+    const now = Date.now();
+    if (now - STATE.lastBlurAt < 1500) return;
+    STATE.lastBlurAt = now;
+
+    STATE.tabWarnings++;
+    document.getElementById("tabWarnBadge").textContent = `Warnings: ${STATE.tabWarnings}/3`;
+
+    if (STATE.tabWarnings >= 3) {
+      apiPost({
+        action: "logSecurity",
+        eventType: "TAB_SWITCH_AUTO_SUBMIT",
+        name: STATE.studentName,
+        mobile: STATE.studentMobile,
+        deviceId: STATE.deviceId,
+        code: STATE.accessCode,
+        details: "Auto-submitted on 3rd tab/app switch"
+      }).catch(() => {});
+      finalizeExam("TAB_SWITCH_AUTO_SUBMIT");
+    } else {
+      document.getElementById("warningModalText").textContent =
+        `Warning ${STATE.tabWarnings} of 3: Switching tabs or minimizing the browser is strictly prohibited. On the 3rd violation, your exam will be automatically submitted!`;
+      openModal("modalWarning");
+    }
+  });
+}
+
+/* ================= SUBMIT & COMPUTE ANALYTICS ================= */
+function openSubmitConfirm() {
+  const attempted = STATE.answers.filter(a => a !== null).length;
+  const unattempted = STATE.questions.length - attempted;
+  const marked = STATE.marked.filter(Boolean).length;
+  document.getElementById("submitSummaryText").innerHTML =
+    `Total Questions: <strong>${STATE.questions.length}</strong><br/>` +
+    `Attempted: <strong style="color:var(--green);">${attempted}</strong> • Unattempted: <strong style="color:var(--brand-red);">${unattempted}</strong> • Marked for Review: <strong>${marked}</strong><br/><br/>Are you sure you want to submit your test now?`;
+  openModal("modalSubmit");
+}
+
+async function finalizeExam(reason) {
+  if (!STATE.examActive) return;
+  recordCurrentQuestionTime();
+  STATE.examActive = false;
+  clearInterval(STATE.timerInterval);
+  closeModal("modalSubmit");
+  closeModal("modalWarning");
+  document.body.classList.remove("exam-locked");
+
+  const totalSecTaken = Math.max(1, Math.min(STATE.durationSec, Math.round((Date.now() - STATE.examStartedAt) / 1000)));
+  const totalTimeFormatted = formatDuration(totalSecTaken);
+
+  const secOrder = [];
+  const secMap = {};
+  let totalCorrect = 0, totalWrong = 0, totalUnatt = 0;
+
+  STATE.questions.forEach((q, i) => {
+    if (!secMap[q.subject]) {
+      secOrder.push(q.subject);
+      secMap[q.subject] = {
+        subject: q.subject, total: 0, attempted: 0, unattempted: 0,
+        correct: 0, wrong: 0, score: 0, timeSec: 0
+      };
+    }
+    const sec = secMap[q.subject];
+    sec.total++;
+    const qSec = Math.round(STATE.timeSpent[i]);
+    sec.timeSec += qSec;
+
+    const chosen = STATE.answers[i];
+    if (!chosen) {
+      sec.unattempted++;
+      totalUnatt++;
+    } else {
+      sec.attempted++;
+      if (chosen === q.answer) {
+        sec.correct++;
+        sec.score += 1;
+        totalCorrect++;
+      } else {
+        sec.wrong++;
+        sec.score -= 0.25;
+        totalWrong++;
+      }
+    }
+  });
+
+  const totalAttempted = totalCorrect + totalWrong;
+  const netScore = Number((totalCorrect - totalWrong * 0.25).toFixed(2));
+  const accuracy = totalAttempted > 0 ? ((totalCorrect / totalAttempted) * 100).toFixed(1) + "%" : "0.0%";
+
+  STATE.lastResult = {
+    reason,
+    dateStr: new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }),
+    studentName: STATE.studentName,
+    studentMobile: STATE.studentMobile,
+    plan: STATE.plan,
+    testType: STATE.testType,
+    totalQ: STATE.questions.length,
+    attempted: totalAttempted,
+    unattempted: totalUnatt,
+    correct: totalCorrect,
+    wrong: totalWrong,
+    netScore,
+    accuracy,
+    totalSecTaken,
+    totalTimeFormatted,
+    sections: secOrder.map(s => secMap[s])
+  };
+
+  showLoader("Submitting result & calculating rank...");
+  let top10 = [];
+  try {
+    const compactItems = STATE.questions.map((q, i) => ({
+      qId: q.qId,
+      subject: q.subject,
+      question: q.question,
+      options: q.options,
+      answer: q.answer,
+      solution: q.solution,
+      chosen: STATE.answers[i],
+      timeSec: Math.round(STATE.timeSpent[i] || 0)
+    }));
+    const resp = await apiPost({
+      action: "submitTest",
+      sessionId: STATE.sessionId,
+      score: netScore,
+      timeSeconds: totalSecTaken,
+      timeFormatted: totalTimeFormatted,
+      accuracy: accuracy,
+      totalQ: STATE.questions.length,
+      attempted: totalAttempted,
+      unattempted: totalUnatt,
+      correct: totalCorrect,
+      wrong: totalWrong,
+      sections: secOrder.map(s => secMap[s]),
+      items: compactItems
+    });
+    if (resp && resp.top10) top10 = resp.top10;
+  } catch (e) {}
+  hideLoader();
+
+  renderResultScreen(top10);
+  if (reason === "TAB_SWITCH_AUTO_SUBMIT") {
+    showToast("Exam auto-submitted due to 3 tab/app switches.");
+  } else if (reason === "TIME_UP") {
+    showToast("Time is up! Your exam was automatically submitted.");
+  }
+}
+
+/* ================= RENDER RESULT SCREEN ================= */
+function renderResultScreen(top10) {
+  const r = STATE.lastResult;
+  document.getElementById("viewExam").classList.add("hidden");
+  document.getElementById("viewDashboard").classList.add("hidden");
+  document.getElementById("viewResult").classList.remove("hidden");
+
+  document.getElementById("resSubtitle").textContent =
+    `${r.studentName} • ${r.testType === "FULL" ? "Group-B Mains Full Mock (" + r.totalQ + " MCQs)" : "Mini Test (" + r.totalQ + " MCQs)"} • ${r.dateStr}`;
+
+  const planBadge = document.getElementById("resPlanBadge");
+  planBadge.textContent = r.plan === "PRO" ? "PRO PASS" : "FREE TRIAL";
+  planBadge.className = r.plan === "PRO" ? "badge badge-green" : "badge badge-amber";
+
+  const pdfBtn = document.getElementById("btnDownloadPdf");
+  if (r.plan === "PRO") {
+    pdfBtn.textContent = "Download Watermarked Response Sheet PDF";
+    pdfBtn.className = "btn btn-primary btn-sm";
+  } else {
+    pdfBtn.textContent = `Unlock Watermarked PDF (Pro Pass ${CONFIG.PRO_PRICE})`;
+    pdfBtn.className = "btn btn-amber btn-sm";
+  }
+
+  document.getElementById("resKpiGrid").innerHTML = `
+    <div class="kpi-card"><div class="kpi-label">Net Score</div><div class="kpi-val blue">${r.netScore.toFixed(2)} / ${r.totalQ}</div></div>
+    <div class="kpi-card"><div class="kpi-label">Accuracy</div><div class="kpi-val">${r.accuracy}</div></div>
+    <div class="kpi-card"><div class="kpi-label">Time Taken</div><div class="kpi-val">${r.totalTimeFormatted}</div></div>
+    <div class="kpi-card"><div class="kpi-label">Attempted</div><div class="kpi-val">${r.attempted} / ${r.totalQ}</div></div>
+    <div class="kpi-card"><div class="kpi-label">Correct (+1)</div><div class="kpi-val green">${r.correct}</div></div>
+    <div class="kpi-card"><div class="kpi-label">Wrong (-0.25)</div><div class="kpi-val red">${r.wrong}</div></div>
+  `;
+
+  const sumSec = r.sections.reduce((acc, s) => acc + s.timeSec, 0) || r.totalSecTaken;
+  const rowsHtml = r.sections.map(s => {
+    const avg = s.total > 0 ? Math.round(s.timeSec / s.total) : 0;
+    return `
+      <tr>
+        <td><strong>${escapeHtml(s.subject)}</strong></td>
+        <td class="num">${s.total}</td>
+        <td class="num">${s.attempted}</td>
+        <td class="num">${s.unattempted}</td>
+        <td class="num" style="color:var(--green);font-weight:700;">${s.correct}</td>
+        <td class="num" style="color:var(--brand-red);font-weight:700;">${s.wrong}</td>
+        <td class="num"><strong>${s.score.toFixed(2)}</strong></td>
+        <td class="num"><strong>${formatDuration(s.timeSec)}</strong></td>
+        <td class="num">${avg}s</td>
+      </tr>
+    `;
+  }).join("");
+
+  const totalAvg = r.totalQ > 0 ? Math.round(sumSec / r.totalQ) : 0;
+  document.getElementById("resSectionBody").innerHTML = rowsHtml + `
+    <tr class="total-row">
+      <td>Total</td>
+      <td class="num">${r.totalQ}</td>
+      <td class="num">${r.attempted}</td>
+      <td class="num">${r.unattempted}</td>
+      <td class="num">${r.correct}</td>
+      <td class="num">${r.wrong}</td>
+      <td class="num">${r.netScore.toFixed(2)}</td>
+      <td class="num">${formatDuration(sumSec)}</td>
+      <td class="num">${totalAvg}s</td>
+    </tr>
+  `;
+
+  const rankCard = document.getElementById("resRankCard");
+  if (r.testType === "FULL") {
+    rankCard.classList.remove("hidden");
+    renderRankTable(document.getElementById("resRankBody"), top10);
+  } else {
+    rankCard.classList.add("hidden");
+  }
+
+  renderReviewList("ALL");
+  window.scrollTo(0, 0);
+}
+
+function filterReview(type, btn) {
+  document.querySelectorAll("#reviewFilterPills .pill-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderReviewList(type);
+}
+
+function renderReviewList(filterType) {
+  const container = document.getElementById("resReviewList");
+  const cards = [];
+
+  STATE.questions.forEach((q, i) => {
+    const chosen = STATE.answers[i];
+    const isCorrect = chosen === q.answer;
+    const isWrong = chosen !== null && chosen !== q.answer;
+    const isUnatt = chosen === null;
+    const qSec = Math.round(STATE.timeSpent[i]);
+
+    if (filterType === "CORRECT" && !isCorrect) return;
+    if (filterType === "WRONG" && !isWrong) return;
+    if (filterType === "UNATTEMPTED" && !isUnatt) return;
+    if (filterType === "SLOW" && qSec <= 45) return;
+
+    const statusBadge = isCorrect
+      ? `<span class="badge badge-green">Correct (+1.00)</span>`
+      : isWrong
+        ? `<span class="badge badge-red">Wrong (-0.25)</span>`
+        : `<span class="badge badge-dark">Unattempted (0)</span>`;
+
+    const slowBadge = qSec > 45 ? `<span class="badge badge-amber">High Time</span>` : "";
+    const { cleanText, imgUrls } = extractImageUrls(q.question);
+
+    const optsHtml = ["A", "B", "C", "D"].map(k => {
+      let cls = "";
+      let tag = "";
+      if (k === q.answer && chosen === k) {
+        cls = "opt-correct";
+        tag = `<span>&#9989; Your &amp; Right Answer</span>`;
+      } else if (k === q.answer) {
+        cls = "opt-correct";
+        tag = `<span>&#9989; Right Answer</span>`;
+      } else if (chosen === k) {
+        cls = "opt-wrong";
+        tag = `<span>&#10060; Your Choice</span>`;
+      }
+      return `<div class="rev-opt ${cls}"><span><strong>(${k})</strong> ${escapeHtml(q.options[k])}</span>${tag}</div>`;
+    }).join("");
+
+    cards.push(`
+      <div class="review-card">
+        <div class="review-header">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <strong>Q.${i + 1} [${escapeHtml(q.subject)}]</strong>
+            <span class="badge badge-dark">ID: ${escapeHtml(q.qId)}</span>
+            <span class="badge badge-blue">Time: ${formatDuration(qSec)}</span>
+            ${slowBadge}
+            ${statusBadge}
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="openReportModal(${i})">&#9888; Report Error</button>
+        </div>
+        <div style="font-weight:600;margin-bottom:10px;white-space:pre-line;">${formatRichText(cleanText)}</div>
+        ${imgUrls.map(u => `<img src="${escapeHtml(u)}" class="q-img" alt="Figure" />`).join("")}
+        <div>${optsHtml}</div>
+        <div class="solution-box"><strong>Solution:</strong> ${escapeHtml(q.solution)}</div>
+      </div>
+    `);
+  });
+
+  container.innerHTML = cards.length > 0
+    ? cards.join("")
+    : `<div style="text-align:center;color:var(--muted);padding:24px;">No questions match this filter.</div>`;
+}
+
+/* ================= QUESTION ERROR REPORTING (Q_ID) ================= */
+function openReportModal(idx) {
+  const q = STATE.questions[idx];
+  STATE.reportTarget = q;
+  document.getElementById("reportMeta").innerHTML =
+    `Question ID: <strong>${escapeHtml(q.qId)}</strong> • Subject: <strong>${escapeHtml(q.subject)}</strong> • Current Key: <strong>(${escapeHtml(q.answer)})</strong>`;
+  document.getElementById("inpReportNote").value = "";
+  openModal("modalReport");
+}
+
+async function submitErrorReport() {
+  const note = document.getElementById("inpReportNote").value.trim();
+  if (!note || note.length < 4) {
+    showToast("Please describe the error clearly.");
+    return;
+  }
+  const q = STATE.reportTarget;
+  showLoader("Submitting error report...");
+  try {
+    const res = await apiPost({
+      action: "reportQuestionError",
+      qId: q.qId,
+      subject: q.subject,
+      question: q.question,
+      currentAnswer: q.answer,
+      note: note,
+      name: STATE.studentName,
+      mobile: STATE.studentMobile
+    });
+    hideLoader();
+    closeModal("modalReport");
+    showToast(res.message || "Error report sent!");
+  } catch (err) {
+    hideLoader();
+    showToast(err.message || "Could not submit report.");
+  }
+}
+
+/* ================= PRO PASS WATERMARKED RESPONSE SHEET PDF ================= */
+function handlePdfDownload() {
+  const r = STATE.lastResult;
+  if (!r) return;
+
+  if (r.plan !== "PRO") {
+    document.getElementById("upgradeMsg").textContent =
+      `Watermarked Response Sheet PDF (with per-MCQ timing, 10-subject section analysis & color-coded solutions) is exclusively available for Pro Pass (${CONFIG.PRO_PRICE}) users.`;
+    openModal("modalUpgrade");
+    return;
+  }
+
+  const wmText = `EXAM MATTERS • ${r.studentName} • ${r.studentMobile}`;
+  let wmHtml = "";
+  for (let i = 0; i < 20; i++) {
+    wmHtml += `<div class="pdf-wm-txt">${escapeHtml(wmText)}</div>`;
+  }
+
+  const sumSec = r.sections.reduce((acc, s) => acc + s.timeSec, 0) || r.totalSecTaken;
+  const secRows = r.sections.map(s => {
+    const avg = s.total > 0 ? Math.round(s.timeSec / s.total) : 0;
+    return `
+      <tr>
+        <td><strong>${escapeHtml(s.subject)}</strong></td>
+        <td class="num">${s.total}</td>
+        <td class="num">${s.attempted}</td>
+        <td class="num">${s.unattempted}</td>
+        <td class="num">${s.correct}</td>
+        <td class="num">${s.wrong}</td>
+        <td class="num"><strong>${s.score.toFixed(2)}</strong></td>
+        <td class="num"><strong>${formatDuration(s.timeSec)}</strong></td>
+        <td class="num">${avg}s</td>
+      </tr>
+    `;
+  }).join("");
+
+  const totalAvg = r.totalQ > 0 ? Math.round(sumSec / r.totalQ) : 0;
+
+  const qBlocks = STATE.questions.map((q, i) => {
+    const chosen = STATE.answers[i];
+    const isCorrect = chosen === q.answer;
+    const isWrong = chosen !== null && chosen !== q.answer;
+    const qSec = Math.round(STATE.timeSpent[i]);
+    const statusTxt = isCorrect ? "Correct (+1.00)" : isWrong ? "Wrong (-0.25)" : "Unattempted (0)";
+    const slowTxt = qSec > 45 ? " • High Time" : "";
+    const { cleanText, imgUrls } = extractImageUrls(q.question);
+
+    const opts = ["A", "B", "C", "D"].map(k => {
+      let cls = "";
+      let suffix = "";
+      if (k === q.answer && chosen === k) {
+        cls = "opt-correct";
+        suffix = " — &#9989; Your &amp; Right Answer";
+      } else if (k === q.answer) {
+        cls = "opt-correct";
+        suffix = " — &#9989; Right Answer";
+      } else if (chosen === k) {
+        cls = "opt-wrong";
+        suffix = " — &#10060; Your Choice";
+      }
+      return `<div class="pdf-opt ${cls}"><strong>(${k})</strong> ${escapeHtml(q.options[k])}${suffix}</div>`;
+    }).join("");
+
+    return `
+      <div class="pdf-q-card">
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:#475569;margin-bottom:5px;border-bottom:1px solid #E2E8F0;padding-bottom:4px;">
+          <span><strong>Q.${i + 1} [${escapeHtml(q.subject)}]</strong> • ID: ${escapeHtml(q.qId)}</span>
+          <span><strong>Time: ${formatDuration(qSec)}${slowTxt}</strong> | ${statusTxt}</span>
+        </div>
+        <div style="font-size:12.5px;font-weight:700;margin-bottom:6px;white-space:pre-line;">${formatRichText(cleanText)}</div>
+        ${imgUrls.map(u => `<img src="${escapeHtml(u)}" style="max-height:180px;max-width:100%;margin-bottom:6px;" />`).join("")}
+        ${opts}
+        <div class="pdf-sol"><strong>Solution:</strong> ${escapeHtml(q.solution)}</div>
+      </div>
+    `;
+  }).join("");
+
+  document.getElementById("proPrintArea").innerHTML = `
+    <div class="pdf-watermark-fixed">${wmHtml}</div>
+    <div class="pdf-header-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid #E2E8F0;padding-bottom:8px;margin-bottom:8px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <svg width="34" height="34" viewBox="0 0 64 64">
+            <rect width="64" height="64" rx="14" fill="#DC2626"/>
+            <text x="32" y="43" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="30" letter-spacing="-2">em</text>
+          </svg>
+          <div>
+            <div style="font-size:16px;font-weight:800;">EXAM MATTERS — Response Sheet</div>
+            <div style="font-size:11px;color:#475569;">GSSSB CCE Group-B Mains CBT Portal • Telegram: t.me/ExamMatters</div>
+          </div>
+        </div>
+        <div style="text-align:right;font-size:11px;">
+          <div><strong>Date:</strong> ${escapeHtml(r.dateStr)}</div>
+          <div><strong>Mode:</strong> ${r.testType === "FULL" ? "Full Mock (" + r.totalQ + " MCQs)" : "Mini Test (" + r.totalQ + " MCQs)"}</div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;font-size:12px;">
+        <div><strong>Candidate:</strong> ${escapeHtml(r.studentName)}</div>
+        <div><strong>Mobile:</strong> ${escapeHtml(r.studentMobile)}</div>
+        <div><strong>Time Taken:</strong> ${escapeHtml(r.totalTimeFormatted)}</div>
+        <div><strong>Net Score:</strong> <strong style="color:#DC2626;">${r.netScore.toFixed(2)} / ${r.totalQ}</strong></div>
+        <div><strong>Accuracy:</strong> ${escapeHtml(r.accuracy)}</div>
+        <div><strong>Correct / Wrong / Skip:</strong> ${r.correct} / ${r.wrong} / ${r.unattempted}</div>
+      </div>
+    </div>
+
+    <div style="margin-bottom:14px;">
+      <div style="font-size:13px;font-weight:800;margin-bottom:6px;">Section-wise Performance</div>
+      <table style="font-size:11px;border:1px solid #CBD5E1;">
+        <thead>
+          <tr>
+            <th>Subject</th>
+            <th class="num">Total</th>
+            <th class="num">Attempted</th>
+            <th class="num">Unattempted</th>
+            <th class="num">Correct</th>
+            <th class="num">Wrong</th>
+            <th class="num">Score</th>
+            <th class="num">Time Taken</th>
+            <th class="num">Avg / Q</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${secRows}
+          <tr class="total-row">
+            <td>Total</td>
+            <td class="num">${r.totalQ}</td>
+            <td class="num">${r.attempted}</td>
+            <td class="num">${r.unattempted}</td>
+            <td class="num">${r.correct}</td>
+            <td class="num">${r.wrong}</td>
+            <td class="num">${r.netScore.toFixed(2)}</td>
+            <td class="num">${formatDuration(sumSec)}</td>
+            <td class="num">${totalAvg}s</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="font-size:13px;font-weight:800;margin-bottom:8px;">Question-wise Response Sheet</div>
+    ${qBlocks}
+  `;
+
+  document.body.classList.add("pro-print-active");
+  const cleanup = () => {
+    document.body.classList.remove("pro-print-active");
+    window.removeEventListener("afterprint", cleanup);
+  };
+  window.addEventListener("afterprint", cleanup);
+  setTimeout(() => window.print(), 200);
+}
+
+let STUDENT_HISTORY_CACHE = [];
+
+async function loadStudentHistory(mobileOverride) {
+  const box = document.getElementById("dashHistoryBody");
+  const mobile = cleanMobile(mobileOverride || document.getElementById("inpMobile").value);
+  if (mobile.length !== 10 && !STATE.deviceId) {
+    box.innerHTML = `<div style="padding:10px 0;">Enter your 10-digit Mobile Number to see previous tests.</div>`;
+    return;
+  }
+  box.innerHTML = `<div style="padding:10px 0;">Loading previous tests...</div>`;
+  try {
+    const qs = `action=getTestHistory&mobile=${encodeURIComponent(mobile)}&deviceId=${encodeURIComponent(STATE.deviceId || "")}`;
+    const res = await apiGet(qs);
+    STUDENT_HISTORY_CACHE = (res && res.history) ? res.history : [];
+    renderStudentHistoryList(STUDENT_HISTORY_CACHE);
+  } catch (e) {
+    box.innerHTML = `<div style="padding:10px 0;">Could not load previous tests right now.</div>`;
+  }
+}
+
+function renderStudentHistoryList(list) {
+  const box = document.getElementById("dashHistoryBody");
+  if (!list || list.length === 0) {
+    box.innerHTML = `<div style="padding:12px 0;text-align:center;">No completed tests found yet. Complete a test to view it here.</div>`;
+    return;
+  }
+
+  box.innerHTML = list.map((h, idx) => {
+    const modeLabel = h.testType === "FULL" ? `Full Mock (${h.totalQ || 200} Qs)` : `Mini Test (${h.totalQ || "-"} Qs)`;
+    const hasDetail = !!(h.detail && Array.isArray(h.detail.items) && h.detail.items.length > 0);
+    return `
+      <div style="border:1px solid var(--border);border-radius:9px;padding:10px 12px;margin-bottom:8px;background:#F8FAFC;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <div>
+          <div style="font-weight:700;color:var(--ink);">${escapeHtml(modeLabel)} • <span style="color:var(--blue);">${escapeHtml(h.score)} pts</span></div>
+          <div style="font-size:0.74rem;color:var(--muted);">${escapeHtml(h.timestamp || h.date)} • Time: ${escapeHtml(h.timeFormatted || "-")} • Acc: ${escapeHtml(h.accuracy || "-")}</div>
+        </div>
+        <button type="button" class="btn btn-dark btn-sm" ${hasDetail ? "" : "disabled"} onclick="viewHistoryAttempt(${idx})">
+          ${hasDetail ? "View Report" : "Summary Only"}
+        </button>
+      </div>
+    `;
+  }).join("");
+}
+
+function viewHistoryAttempt(idx) {
+  const h = STUDENT_HISTORY_CACHE[idx];
+  if (!h || !h.detail || !Array.isArray(h.detail.items)) return;
+
+  STATE.studentName = h.name || STATE.studentName;
+  STATE.studentMobile = h.mobile || STATE.studentMobile;
+  STATE.plan = h.plan || "FREE";
+  STATE.testType = h.testType || "FULL";
+  STATE.questions = h.detail.items.map(it => ({
+    qId: it.qId,
+    subject: it.subject,
+    question: it.question,
+    options: it.options,
+    answer: it.answer,
+    solution: it.solution
+  }));
+  STATE.answers = h.detail.items.map(it => it.chosen || null);
+  STATE.timeSpent = h.detail.items.map(it => Number(it.timeSec || 0));
+
+  const totalQ = Number(h.detail.totalQ || STATE.questions.length || 0);
+  const attempted = Number(h.detail.attempted ?? STATE.answers.filter(a => a !== null).length);
+  const correct = Number(h.detail.correct ?? 0);
+  const wrong = Number(h.detail.wrong ?? 0);
+  const unattempted = Number(h.detail.unattempted ?? Math.max(0, totalQ - attempted));
+
+  STATE.lastResult = {
+    reason: "HISTORY",
+    dateStr: h.date || new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }),
+    studentName: STATE.studentName,
+    studentMobile: STATE.studentMobile,
+    plan: STATE.plan,
+    testType: STATE.testType,
+    totalQ,
+    attempted,
+    unattempted,
+    correct,
+    wrong,
+    netScore: Number(h.score || 0),
+    accuracy: h.accuracy || "0.0%",
+    totalSecTaken: Number(h.timeSeconds || 0),
+    totalTimeFormatted: h.timeFormatted || formatDuration(h.timeSeconds || 0),
+    sections: Array.isArray(h.detail.sections) ? h.detail.sections : []
+  };
+
+  renderResultScreen([]);
+  document.getElementById("resRankCard").classList.add("hidden");
+}
+
+/* ================= NAVIGATION & HELPERS ================= */
+function returnToDashboard() {
+  document.getElementById("viewResult").classList.add("hidden");
+  document.getElementById("viewExam").classList.add("hidden");
+  document.getElementById("viewDashboard").classList.remove("hidden");
+  loadDailyRank();
+  window.scrollTo(0, 0);
+}
+
+function openWhatsAppPro() {
+  const name = (document.getElementById("inpName").value.trim() || STATE.studentName || "Aspirant");
+  const mobile = (cleanMobile(document.getElementById("inpMobile").value) || STATE.studentMobile || "Not Entered");
+  const codeLine = STATE.assignedProCode ? `My Pro Pass Code: ${STATE.assignedProCode}
+` : "";
+  const msg =
+    `Hello Exam Matters Team,
+
+` +
+    `I want to activate my GSSSB CCE Group-B Mains CBT Pro Pass (${CONFIG.PRO_PRICE}).
+` +
+    `Name: ${name}
+` +
+    `Registered Mobile: ${mobile}
+` +
+    codeLine + `
+` +
+    `Please share payment details / QR code so I can send screenshot for approval.`;
+  const url = `https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+  window.open(url, "_blank", "noopener");
+}
+
+function extractImageUrls(text) {
+  const regex = /(https?:\/\/[^\s]+\.(?:png|jpg|jpeg|webp|gif)(?:\?[^\s]*)?)/gi;
+  const urls = [];
+  const cleanText = String(text || "").replace(regex, m => {
+    urls.push(m);
+    return "";
+  }).trim();
+  return { cleanText, imgUrls: urls };
+}
+
+function cleanMobile(val) {
+  const d = String(val || "").replace(/\D/g, "");
+  return d.length >= 10 ? d.slice(-10) : d;
+}
+
+function formatDuration(sec) {
+  sec = Math.max(0, Math.round(Number(sec || 0)));
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  if (m === 0) return `${s}s`;
+  return `${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
+}
+
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function formatRichText(str) {
+  return escapeHtml(str)
+    .replace(/&lt;u&gt;([\s\S]*?)&lt;\/u&gt;/gi, "<u>$1</u>")
+    .replace(/&lt;b&gt;([\s\S]*?)&lt;\/b&gt;/gi, "<b>$1</b>")
+    .replace(/\*\*([^*]+?)\*\*/g, "<b>$1</b>");
+}
+
+function openModal(id) { document.getElementById(id).classList.remove("hidden"); }
+function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
+
+function showLoader(txt) {
+  document.getElementById("loaderText").textContent = txt || "Loading...";
+  document.getElementById("loaderOverlay").classList.remove("hidden");
+}
+function hideLoader() { document.getElementById("loaderOverlay").classList.add("hidden"); }
+
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.remove("hidden");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.add("hidden"), 4000);
+}
+</script>
+</body>
+</html>
